@@ -370,15 +370,6 @@ try {
         }
         $pdo->exec("INSERT IGNORE INTO site_settings (setting_key, setting_value) VALUES ('initial_callback_seeded', '1')");
 
-    // Kemas kini pautan katalog Gift Item ke gift-item.php jika masih '#'
-    $pdo->exec("UPDATE catalog_services SET target_url = 'gift-item.php' WHERE target_url = '#' AND (title LIKE '%Gift Item%' OR subtitle LIKE '%Gift Item%')");
-
-    // Kemas kini pautan katalog Room Tournament ke room-tournament.php jika masih '#'
-    $pdo->exec("UPDATE catalog_services SET target_url = 'room-tournament.php' WHERE (target_url = '#' OR target_url LIKE '%tournament%') AND (title LIKE '%Room%' OR subtitle LIKE '%Room%')");
-
-    // Kemas kini pautan katalog Joki Rising ke joki-rising.php jika masih '#'
-    $pdo->exec("UPDATE catalog_services SET target_url = 'joki-rising.php' WHERE (target_url = '#' OR target_url = '' OR target_url IS NULL) AND (title LIKE '%Joki Rising%' OR subtitle LIKE '%Joki Rising%')");
-
     // 4. Cipta jadual `flash_sales` (Untuk Seksyen Flash Sale di index.php)
     $pdo->exec("
         CREATE TABLE IF NOT EXISTS `flash_sales` (
@@ -545,6 +536,9 @@ try {
     ");
 
     // Naik taraf pautan catalog_services untuk Jasa Profile, Gift Charisma, Sewa Squad Verified, Gift Skin & Joki Skin Limited
+    $pdo->exec("UPDATE catalog_services SET target_url = 'gift-item.php' WHERE target_url = '#' AND (title LIKE '%Gift Item%' OR subtitle LIKE '%Gift Item%')");
+    $pdo->exec("UPDATE catalog_services SET target_url = 'room-tournament.php' WHERE (target_url = '#' OR target_url LIKE '%tournament%') AND (title LIKE '%Room%' OR subtitle LIKE '%Room%')");
+    $pdo->exec("UPDATE catalog_services SET target_url = 'joki-rising.php' WHERE (target_url = '#' OR target_url = '' OR target_url IS NULL) AND (title LIKE '%Joki Rising%' OR subtitle LIKE '%Joki Rising%')");
     $pdo->exec("UPDATE catalog_services SET target_url = 'jasa-profile.php' WHERE LOWER(title) LIKE '%jasa profile%' AND (target_url = '#' OR target_url = '' OR target_url IS NULL)");
     $pdo->exec("UPDATE catalog_services SET target_url = 'gift-charisma.php' WHERE LOWER(title) LIKE '%gift charisma%' AND (target_url = '#' OR target_url = '' OR target_url IS NULL)");
     $pdo->exec("UPDATE catalog_services SET target_url = 'sewa-squad.php' WHERE LOWER(title) LIKE '%sewa squad%' AND (target_url = '#' OR target_url = '' OR target_url IS NULL)");
