@@ -4,4 +4,6 @@
 config/.secret.key
 config/db.local.php
 config/hitpay.local.php
+*.sql
+import-to-aiven.php
 *.log

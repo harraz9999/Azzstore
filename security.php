@@ -17,11 +17,17 @@ function azzstoreIsHttps(): bool {
     if (!empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off') {
         return true;
     }
-    if ((int)($_SERVER['SERVER_PORT'] ?? 80) === 443) {
+    if ((int)($_SERVER['SERVER_PORT'] ?? 80) === 443 || (int)($_SERVER['HTTP_X_FORWARDED_PORT'] ?? 0) === 443) {
         return true;
     }
-    $fwdProto = strtolower(trim((string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')));
-    return $fwdProto === 'https';
+    $fwdProtoRaw = strtolower(trim((string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')));
+    if ($fwdProtoRaw !== '') {
+        $firstProto = trim(explode(',', $fwdProtoRaw)[0]);
+        if ($firstProto === 'https') {
+            return true;
+        }
+    }
+    return false;
 }
 
 /**
@@ -393,9 +399,14 @@ function azzstoreGetSafeBaseUrl(): string {
     if (defined('AZZSTORE_APP_URL') && is_string(AZZSTORE_APP_URL) && AZZSTORE_APP_URL !== '') {
         return rtrim(AZZSTORE_APP_URL, '/');
     }
-    $envUrl = getenv('AZZSTORE_APP_URL');
-    if (is_string($envUrl) && trim($envUrl) !== '') {
-        return rtrim(trim($envUrl), '/');
+    foreach (['AZZSTORE_APP_URL', 'RENDER_EXTERNAL_URL'] as $envVar) {
+        $envUrl = getenv($envVar);
+        if (!is_string($envUrl) || trim($envUrl) === '') {
+            $envUrl = $_ENV[$envVar] ?? ($_SERVER[$envVar] ?? '');
+        }
+        if (is_string($envUrl) && trim($envUrl) !== '' && preg_match('/^https?:\/\//i', trim($envUrl))) {
+            return rtrim(trim($envUrl), '/');
+        }
     }
 
     $scheme = azzstoreIsHttps() ? 'https' : 'http';

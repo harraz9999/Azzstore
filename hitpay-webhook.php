@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 $rawBody   = (string)file_get_contents('php://input');
-$headerSig = (string)($_SERVER['HTTP_HITPAY_SIGNATURE'] ?? '');
+$headerSig = (string)($_SERVER['HTTP_HITPAY_SIGNATURE'] ?? ($_SERVER['HTTP_X_HITPAY_SIGNATURE'] ?? ''));
 $postData  = $_POST;
 
 if (!hitpayVerifyWebhookSignature($rawBody, $headerSig, $postData)) {

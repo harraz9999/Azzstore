@@ -1,4 +1,7 @@
 config/.secret.key
 config/db.local.php
 config/hitpay.local.php
+azzstore_db.sql
+azzstore_aiven_import.sql
+import-to-aiven.php
 *.log

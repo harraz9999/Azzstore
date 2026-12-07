@@ -12,9 +12,23 @@ define('AZZSTORE_HITPAY_LOADED', true);
 /**
  * Muat konfigurasi HitPay daripada pembolehubah persekitaran atau `config/hitpay.local.php`.
  */
+function hitpayReadEnvVar(string $key): string {
+    $val = getenv($key);
+    if ($val !== false && trim((string)$val) !== '') {
+        return trim((string)$val);
+    }
+    if (!empty($_ENV[$key])) {
+        return trim((string)$_ENV[$key]);
+    }
+    if (!empty($_SERVER[$key])) {
+        return trim((string)$_SERVER[$key]);
+    }
+    return '';
+}
+
 function hitpayGetConfig(): array {
-    $apiKey = trim((string)(getenv('HITPAY_API_KEY') ?: ''));
-    $salt   = trim((string)(getenv('HITPAY_SALT') ?: ''));
+    $apiKey = hitpayReadEnvVar('HITPAY_API_KEY');
+    $salt   = hitpayReadEnvVar('HITPAY_SALT');
 
     $localFile = __DIR__ . '/config/hitpay.local.php';
     if (is_file($localFile)) {
@@ -50,7 +64,14 @@ function hitpayBuildSslStreamOptions(): array {
         'verify_peer_name' => true,
         'allow_self_signed'=> false,
     ];
-    foreach ([ini_get('openssl.cafile'), ini_get('curl.cainfo'), 'C:\\xampp\\apache\\bin\\curl-ca-bundle.crt', 'C:\\xampp\\php\\extras\\ssl\\cacert.pem'] as $cand) {
+    foreach ([
+        ini_get('openssl.cafile'),
+        ini_get('curl.cainfo'),
+        '/etc/ssl/certs/ca-certificates.crt',
+        '/etc/pki/tls/certs/ca-bundle.crt',
+        'C:\\xampp\\apache\\bin\\curl-ca-bundle.crt',
+        'C:\\xampp\\php\\extras\\ssl\\cacert.pem',
+    ] as $cand) {
         $cand = trim((string)$cand);
         if ($cand !== '' && is_file($cand)) {
             $ssl['cafile'] = $cand;
