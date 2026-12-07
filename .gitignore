@@ -1,0 +1,4 @@
+config/.secret.key
+config/db.local.php
+config/hitpay.local.php
+*.log

@@ -1,0 +1,21 @@
+# Perlindungan Direktori & Fail Sensitif Azzstore (Apache 2.4)
+Options -Indexes
+
+<FilesMatch "\.(sql|key|env|log|ini|bak|sh|md)$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "^(security|store-init|smtp-mailer|db|hitpay-gateway)\.php$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>

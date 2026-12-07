@@ -1,0 +1,16 @@
+# Sekat pelaksanaan sebarang skrip di dalam direktori muat naik
+Options -Indexes -ExecCGI
+
+<FilesMatch "\.(php|phtml|php[0-9]|phps|phar|cgi|pl|py|sh|exe|bat|cmd|html|htm|shtml|js)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php8.c>
+    php_flag engine off
+</IfModule>

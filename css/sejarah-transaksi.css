@@ -1,0 +1,399 @@
+/* ========================================================
+   AZZSTORE - SEJARAH-TRANSAKSI.CSS
+   Gaya Khusus Halaman Sejarah Transaksi Pengguna
+   ======================================================== */
+
+:root {
+    /* Warna Status Transaksi (Selaras dengan Dashboard Overview Admin) */
+    --color-success: #34d399;    /* emerald-400 */
+    --color-processing: #facc15; /* yellow-400 */
+    --color-pending: #fb923c;    /* orange-400 */
+    --color-refund: #f87171;     /* red-400 */
+    --color-error: #ef4444;
+    --color-cancel: #ef4444;     /* red-500 */
+    --icon-gray: #64748b;
+    --glass-bg: rgba(5, 12, 30, 0.82);
+    --glass-border: rgba(3, 105, 161, 0.2);
+}
+
+body.light-mode {
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(2, 132, 199, 0.2);
+}
+
+/* --- KANDUNGAN UTAMA SEJARAH TRANSAKSI --- */
+.main-content {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 15px 40px 15px;
+    box-sizing: border-box;
+}
+
+/* --- BANNER HEADER RIWAYAT TRANSAKSI --- */
+.transaction-banner-box {
+    background: var(--gradien-kad);
+    border-radius: 16px;
+    padding: 28px 24px;
+    margin-bottom: 22px;
+    box-shadow: none;
+    border: 1px solid var(--glass-border);
+    position: relative;
+    overflow: hidden;
+}
+
+.transaction-banner-box::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.banner-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0 0 8px 0;
+    letter-spacing: 0.3px;
+    text-shadow: none !important;
+}
+
+.banner-subtitle {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* --- SEKSYEN PENAPIS TRANSAKSI --- */
+.filter-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.search-trx-box {
+    display: flex;
+    align-items: center;
+    background-color: var(--bg-box);
+    border: 1px solid var(--border-search);
+    border-radius: 50px;
+    padding: 6px 6px 6px 20px;
+    box-shadow: none;
+    transition: border-color 0.2s;
+}
+
+.search-trx-box:focus-within {
+    border-color: var(--primary-cyan);
+    box-shadow: none;
+}
+
+.search-trx-icon {
+    color: var(--primary-cyan);
+    font-size: 16px;
+    margin-right: 12px;
+}
+
+.search-trx-input {
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--teks-utama);
+    font-size: 14px;
+    outline: none;
+    font-family: inherit;
+}
+
+.search-trx-input::placeholder {
+    color: var(--teks-placeholder);
+}
+
+.btn-trx-search {
+    background: var(--gradien-kad);
+    border: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    color: white;
+    font-size: 15px;
+    box-shadow: none;
+    flex-shrink: 0;
+    transition: filter 0.2s;
+}
+
+.btn-trx-search:hover {
+    filter: brightness(1.15);
+}
+
+.filter-dropdown-row {
+    display: flex;
+    gap: 12px;
+}
+
+.filter-select {
+    flex: 1;
+    background-color: var(--bg-box);
+    border: 1px solid var(--border-search);
+    border-radius: 12px;
+    padding: 14px 16px;
+    color: var(--teks-utama);
+    font-size: 14px;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+    font-family: inherit;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230284c7' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+    background-repeat: no-repeat;
+    background-position: calc(100% - 16px) center;
+    background-size: 12px;
+    box-shadow: none;
+    transition: border-color 0.2s;
+}
+
+.filter-select:focus {
+    border-color: var(--primary-cyan);
+}
+
+.filter-select option {
+    background-color: var(--bg-box);
+    color: var(--teks-utama);
+}
+
+.clear-filter-bar {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-search);
+    border-radius: 10px;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.clear-filter-label {
+    font-size: 12.5px;
+    color: var(--teks-pudar);
+    font-weight: 600;
+}
+
+.btn-clear-x {
+    background: none;
+    border: none;
+    color: var(--teks-pudar);
+    font-size: 18px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.btn-clear-x:hover {
+    color: var(--color-refund);
+}
+
+/* --- BUTANG DOWNLOAD EXCEL --- */
+.btn-download-excel {
+    background: var(--gradien-kad);
+    color: #ffffff;
+    border: 1px solid var(--glass-border);
+    width: 100%;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 800;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    box-shadow: none;
+    margin-bottom: 24px;
+    transition: transform 0.15s, filter 0.15s;
+}
+
+.btn-download-excel:hover {
+    filter: brightness(1.12);
+}
+
+.btn-download-excel:active {
+    transform: scale(0.99);
+}
+
+/* --- KAD TRANSAKSI --- */
+.trx-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.trx-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-search);
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    box-shadow: none;
+    transition: border-color 0.2s, transform 0.15s;
+}
+
+.trx-card:hover {
+    border-color: var(--primary-cyan);
+    box-shadow: none;
+    transform: translateY(-2px);
+}
+
+.trx-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0 16px 0 0;
+    min-height: 40px;
+}
+
+.trx-status-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    padding-top: 8px;
+}
+
+.trx-pending-timer {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #f97316;
+    font-variant-numeric: tabular-nums;
+}
+
+.trx-invoice-badge {
+    background: var(--gradien-kad);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 8px 20px 8px 16px;
+    clip-path: polygon(0 0, 100% 0, 85% 100%, 0 100%);
+    letter-spacing: 0.5px;
+}
+
+.trx-status-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 6px;
+    text-transform: lowercase;
+}
+
+.trx-status-badge.success {
+    background-color: var(--color-success);
+    border: 1px solid #10b981;
+    color: #0f172a;
+}
+
+.trx-status-badge.processing {
+    background-color: var(--color-processing);
+    border: 1px solid #eab308;
+    color: #0f172a;
+}
+
+.trx-status-badge.pending {
+    background-color: var(--color-pending);
+    border: 1px solid #f97316;
+    color: #0f172a;
+}
+
+.trx-status-badge.refund {
+    background-color: var(--color-refund);
+    border: 1px solid #ef4444;
+    color: #0f172a;
+}
+
+.trx-status-badge.cancel {
+    background-color: var(--color-cancel);
+    border: 1px solid #dc2626;
+    color: #ffffff;
+}
+
+.trx-card-body {
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.trx-thumb-box {
+    width: 72px;
+    height: 72px;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 1px solid var(--border-search);
+    background-color: var(--bg-input);
+}
+
+.trx-thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.trx-details-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex-grow: 1;
+}
+
+.trx-item-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--teks-utama);
+    margin: 0;
+    line-height: 1.3;
+}
+
+.trx-item-sub {
+    font-size: 13px;
+    color: var(--teks-pudar);
+    margin: 0;
+}
+
+.trx-item-price {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--primary-cyan);
+    margin: 2px 0 0 0;
+}
+
+.trx-item-date {
+    font-size: 12px;
+    color: var(--teks-tab-inactive);
+    margin: 2px 0 0 0;
+}
+
+.trx-empty-message {
+    display: none;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-search);
+    border-radius: 14px;
+    padding: 36px 20px;
+    text-align: center;
+    color: var(--teks-pudar);
+}
+
+.trx-empty-message i {
+    font-size: 36px;
+    color: var(--primary-cyan);
+    margin-bottom: 10px;
+    display: block;
+}
