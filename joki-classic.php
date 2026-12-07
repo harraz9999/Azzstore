@@ -318,7 +318,7 @@ $pageSeo = getPageSeoConfig($pdo, 'joki-classic', 'AZZSTORE - Joki Classic Mobil
                         <div class="order-selection-card"
                              data-title="<?= htmlspecialchars($pkg['display_title'] ?: $pkg['title'], ENT_QUOTES, 'UTF-8') ?>"
                              data-price="<?= number_format((float)$pkg['price'], 2, '.', '') ?>"
-                             onclick="selectPackage(this, '<?= htmlspecialchars($pkg['display_title'] ?: $pkg['title'], ENT_QUOTES, 'UTF-8') ?>', <?= (float)$pkg['price'] ?>)">
+                             onclick="selectPackage(this, <?= htmlspecialchars((string)json_encode((string)($pkg['display_title'] ?: $pkg['title'])), ENT_QUOTES, 'UTF-8') ?>, <?= (float)$pkg['price'] ?>)">
                             <div class="order-selected-badge">Dipilih</div>
                             <div class="order-card-title"><?= htmlspecialchars($pkg['display_title'] ?: $pkg['title'], ENT_QUOTES, 'UTF-8') ?></div>
                             <div class="order-card-price">RM <?= number_format((float)$pkg['price'], 2) ?></div>

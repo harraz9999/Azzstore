@@ -1,8 +1,8 @@
 <?php
 // order.php - Pemprosesan Pesanan Produk & Simpanan Pangkalan Data Azzstore
+@ini_set('display_errors', '0');
 require_once __DIR__ . '/security.php';
 azzstoreStartSecureSession();
-@ini_set('display_errors', '0');
 header('Content-Type: application/json; charset=utf-8');
 
 require_once __DIR__ . '/db.php';

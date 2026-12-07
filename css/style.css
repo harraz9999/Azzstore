@@ -1983,3 +1983,14 @@ body.light-mode .review-card-item {
   line-height: 1.55;
   color: var(--teks-utama);
 }
+
+/* Pastikan notifikasi status & ralat sentiasa berada di atas semua modal termasuk #confirmModal */
+#notificationBox,
+.notification-box {
+  z-index: 100050 !important;
+}
+
+#azzWebNotificationToast,
+.web-notif-toast {
+  z-index: 100060 !important;
+}

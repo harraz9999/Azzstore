@@ -497,6 +497,13 @@ function processFinalPayment() {
         }
 
         if (data.status === 'success') {
+            if (data.redirect_url) {
+                window.__azzRedirectingToGateway = true;
+                closeConfirmModal();
+                showNotification("Mengalihkan ke gerbang pembayaran HitPay...", true);
+                window.location.href = data.redirect_url;
+                return;
+            }
             closeConfirmModal();
             lastPlacedOrderData = {
                 order_id: data.order_id,
@@ -512,6 +519,9 @@ function processFinalPayment() {
             showOrderSuccessModal(lastPlacedOrderData);
             showNotification("Pesanan Diamond Mobile Legends berjaya!", true);
         } else {
+            if (data.require_login && typeof openAuthModal === 'function') {
+                openAuthModal();
+            }
             showNotification("❌ " + (data.message || "Ralat semasa membuat pesanan. Sila cuba lagi."));
         }
     })

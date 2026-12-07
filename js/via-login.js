@@ -473,6 +473,13 @@ function processFinalPayment() {
         }
 
         if (data.status === 'success') {
+            if (data.redirect_url) {
+                window.__azzRedirectingToGateway = true;
+                closeConfirmModal();
+                showNotification("Mengalihkan ke gerbang pembayaran HitPay...", true);
+                window.location.href = data.redirect_url;
+                return;
+            }
             closeConfirmModal();
             lastPlacedOrderData = {
                 orderId: data.order_id,

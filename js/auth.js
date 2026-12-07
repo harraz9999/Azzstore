@@ -1226,6 +1226,10 @@ async function handleSavePin(btn) {
                 const cloned = response.clone();
                 cloned.json().then(data => {
                     if (data && data.status === 'success' && data.redirect_url) {
+                        if (window.__azzRedirectingToGateway) {
+                            return;
+                        }
+                        window.__azzRedirectingToGateway = true;
                         if (!data.is_gateway_redirect) {
                             try {
                                 sessionStorage.setItem('azzstore_auth_toast', JSON.stringify({
@@ -1236,7 +1240,7 @@ async function handleSavePin(btn) {
                                 }));
                             } catch (e) {}
                         } else if (typeof showNotification === 'function') {
-                            showNotification('Mengalihkan ke gerbang pembayaran HitPay...', true);
+                            try { showNotification('Mengalihkan ke gerbang pembayaran HitPay...', true); } catch (e) {}
                         }
 
                         const hideModal = () => {
@@ -1249,6 +1253,10 @@ async function handleSavePin(btn) {
                         hideModal();
                         setTimeout(hideModal, 0);
                         window.location.href = data.redirect_url;
+                    } else if (data && data.status === 'error' && data.message) {
+                        if (typeof showWebNotification === 'function') {
+                            showWebNotification('Ralat Pembayaran', String(data.message), false, 6500);
+                        }
                     }
                 }).catch(() => {});
             }

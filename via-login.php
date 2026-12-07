@@ -373,7 +373,7 @@ $pageSeo = getPageSeoConfig($pdo, 'via-login', 'AZZSTORE - Topup Via Login Mobil
                 <div id="tab-first-topup" class="products-grid-layout">
                     <?php if (!empty($firstTopupPackages)): ?>
                         <?php foreach ($firstTopupPackages as $pkg): ?>
-                            <div class="product-item-card" onclick="selectProductCard(this, <?= (float)$pkg['price'] ?>, '<?= htmlspecialchars($pkg['display_title'] ?: $pkg['title'], ENT_QUOTES, 'UTF-8') ?>')">
+                            <div class="product-item-card" onclick="selectProductCard(this, <?= (float)$pkg['price'] ?>, <?= htmlspecialchars((string)json_encode((string)($pkg['display_title'] ?: $pkg['title'])), ENT_QUOTES, 'UTF-8') ?>)">
                                 <div class="order-selected-badge">Dipilih</div>
                                 <div class="prod-card-title"><?= htmlspecialchars($pkg['display_title'] ?: $pkg['title'], ENT_QUOTES, 'UTF-8') ?></div>
                                 <div class="prod-card-price">RM <?= number_format((float)$pkg['price'], 2) ?></div>
@@ -390,7 +390,7 @@ $pageSeo = getPageSeoConfig($pdo, 'via-login', 'AZZSTORE - Topup Via Login Mobil
                 <div id="tab-topup" class="products-grid-layout hidden">
                     <?php if (!empty($regularTopupPackages)): ?>
                         <?php foreach ($regularTopupPackages as $pkg): ?>
-                            <div class="product-item-card" onclick="selectProductCard(this, <?= (float)$pkg['price'] ?>, '<?= htmlspecialchars($pkg['display_title'] ?: $pkg['title'], ENT_QUOTES, 'UTF-8') ?>')">
+                            <div class="product-item-card" onclick="selectProductCard(this, <?= (float)$pkg['price'] ?>, <?= htmlspecialchars((string)json_encode((string)($pkg['display_title'] ?: $pkg['title'])), ENT_QUOTES, 'UTF-8') ?>)">
                                 <div class="order-selected-badge">Dipilih</div>
                                 <div class="prod-card-title"><?= htmlspecialchars($pkg['display_title'] ?: $pkg['title'], ENT_QUOTES, 'UTF-8') ?></div>
                                 <div class="prod-card-price">RM <?= number_format((float)$pkg['price'], 2) ?></div>
@@ -406,7 +406,7 @@ $pageSeo = getPageSeoConfig($pdo, 'via-login', 'AZZSTORE - Topup Via Login Mobil
                 <?php $cIdx = 0; foreach ($customViaLoginGroups as $cLabel => $cItems): $cKey = 'custom-' . (++$cIdx); ?>
                 <div id="tab-<?= htmlspecialchars($cKey) ?>" class="products-grid-layout hidden">
                     <?php foreach ($cItems as $pkg): ?>
-                        <div class="product-item-card" onclick="selectProductCard(this, <?= (float)$pkg['price'] ?>, '<?= htmlspecialchars($pkg['display_title'] ?: $pkg['title'], ENT_QUOTES, 'UTF-8') ?>')">
+                        <div class="product-item-card" onclick="selectProductCard(this, <?= (float)$pkg['price'] ?>, <?= htmlspecialchars((string)json_encode((string)($pkg['display_title'] ?: $pkg['title'])), ENT_QUOTES, 'UTF-8') ?>)">
                             <div class="order-selected-badge">Dipilih</div>
                             <div class="prod-card-title"><?= htmlspecialchars($pkg['display_title'] ?: $pkg['title'], ENT_QUOTES, 'UTF-8') ?></div>
                             <div class="prod-card-price">RM <?= number_format((float)$pkg['price'], 2) ?></div>

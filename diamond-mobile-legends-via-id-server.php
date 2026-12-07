@@ -356,7 +356,7 @@ $pageSeo = getPageSeoConfig($pdo, 'diamond-mobile-legends-via-id-server', 'AZZST
                 <div id="tab-diamond" class="products-grid-layout">
                     <?php if (!empty($regularDiamondPackages)): ?>
                         <?php foreach ($regularDiamondPackages as $pkg): ?>
-                            <div class="product-item-card" onclick="selectProductCard(this, <?= (float)$pkg['price'] ?>, '<?= htmlspecialchars($pkg['display_title'] ?: $pkg['title'], ENT_QUOTES, 'UTF-8') ?>')">
+                            <div class="product-item-card" onclick="selectProductCard(this, <?= (float)$pkg['price'] ?>, <?= htmlspecialchars((string)json_encode((string)($pkg['display_title'] ?: $pkg['title'])), ENT_QUOTES, 'UTF-8') ?>)">
                                 <div class="order-selected-badge">Dipilih</div>
                                 <div class="prod-card-title"><?= htmlspecialchars($pkg['display_title'] ?: $pkg['title'], ENT_QUOTES, 'UTF-8') ?></div>
                                 <?php if (!empty($pkg['original_price']) && (float)$pkg['original_price'] > (float)$pkg['price']): ?>
@@ -376,7 +376,7 @@ $pageSeo = getPageSeoConfig($pdo, 'diamond-mobile-legends-via-id-server', 'AZZST
                 <div id="tab-pass" class="products-grid-layout hidden">
                     <?php if (!empty($passPackages)): ?>
                         <?php foreach ($passPackages as $pkg): ?>
-                            <div class="product-item-card" onclick="selectProductCard(this, <?= (float)$pkg['price'] ?>, '<?= htmlspecialchars($pkg['display_title'] ?: $pkg['title'], ENT_QUOTES, 'UTF-8') ?>')">
+                            <div class="product-item-card" onclick="selectProductCard(this, <?= (float)$pkg['price'] ?>, <?= htmlspecialchars((string)json_encode((string)($pkg['display_title'] ?: $pkg['title'])), ENT_QUOTES, 'UTF-8') ?>)">
                                 <div class="order-selected-badge">Dipilih</div>
                                 <div class="prod-card-title"><?= htmlspecialchars($pkg['display_title'] ?: $pkg['title'], ENT_QUOTES, 'UTF-8') ?></div>
                                 <?php if (!empty($pkg['original_price']) && (float)$pkg['original_price'] > (float)$pkg['price']): ?>
@@ -395,7 +395,7 @@ $pageSeo = getPageSeoConfig($pdo, 'diamond-mobile-legends-via-id-server', 'AZZST
                 <?php $cIdx = 0; foreach ($customDiamondGroups as $cLabel => $cItems): $cKey = 'custom-' . (++$cIdx); ?>
                 <div id="tab-<?= htmlspecialchars($cKey) ?>" class="products-grid-layout hidden">
                     <?php foreach ($cItems as $pkg): ?>
-                        <div class="product-item-card" onclick="selectProductCard(this, <?= (float)$pkg['price'] ?>, '<?= htmlspecialchars($pkg['display_title'] ?: $pkg['title'], ENT_QUOTES, 'UTF-8') ?>')">
+                        <div class="product-item-card" onclick="selectProductCard(this, <?= (float)$pkg['price'] ?>, <?= htmlspecialchars((string)json_encode((string)($pkg['display_title'] ?: $pkg['title'])), ENT_QUOTES, 'UTF-8') ?>)">
                             <div class="order-selected-badge">Dipilih</div>
                             <div class="prod-card-title"><?= htmlspecialchars($pkg['display_title'] ?: $pkg['title'], ENT_QUOTES, 'UTF-8') ?></div>
                             <?php if (!empty($pkg['original_price']) && (float)$pkg['original_price'] > (float)$pkg['price']): ?>

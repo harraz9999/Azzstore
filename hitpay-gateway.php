@@ -280,13 +280,14 @@ function hitpayHttpRequest(string $method, string $endpointPath, array $formFiel
 /**
  * Petakan pilihan pembayaran kedai kepada kod `payment_methods` HitPay (jika berkenaan).
  */
-function hitpayMapPaymentMethods(string $selectedMethod): array {
+function hitpayMapPaymentMethods(string $selectedMethod, float $amount = 0.0): array {
     $m = strtolower(trim($selectedMethod));
     if (str_contains($m, 'fpx')) {
-        return ['fpx'];
+        // HitPay Malaysia mewajibkan jumlah minimum RM 2.00 untuk FPX; bagi jumlah lebih kecil biarkan HitPay memaparkan semua kaedah sah
+        return ($amount >= 2.00) ? ['fpx'] : [];
     }
     if (str_contains($m, 'duit')) {
-        return ['duitnow'];
+        return ['duitnow_online_bankingqr'];
     }
     return [];
 }
@@ -319,7 +320,8 @@ function hitpayCreatePaymentRequest(array $orderParams): array {
     if ($email !== '' && filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $fields['email'] = $email;
     }
-    if ($phone !== '') {
+    $phoneDigitsOnly = preg_replace('/[^0-9]/', '', $phone);
+    if ($phone !== '' && strlen($phoneDigitsOnly) >= 9 && strlen($phoneDigitsOnly) <= 15) {
         $fields['phone'] = $phone;
     }
     if ($redirectUrl !== '') {
@@ -330,17 +332,37 @@ function hitpayCreatePaymentRequest(array $orderParams): array {
         $fields['webhook'] = $webhookUrl;
     }
 
-    $mappedMethods = hitpayMapPaymentMethods($payMethod);
+    $mappedMethods = hitpayMapPaymentMethods($payMethod, $amount);
     if (!empty($mappedMethods)) {
         $fields['payment_methods'] = $mappedMethods;
     }
 
     $res = hitpayHttpRequest('POST', '/payment-requests', $fields);
 
-    // Sandaran: jika kaedah khusus belum diaktifkan dalam papan pemuka HitPay (HTTP 400/422), cuba semula tanpa sekatan payment_methods
-    if (empty($res['success']) && !empty($mappedMethods) && in_array((int)$res['http_code'], [400, 422], true)) {
+    // Sandaran 1: jika kaedah khusus belum diaktifkan atau tidak sepadan dengan had amaun, cuba semula tanpa payment_methods
+    if (empty($res['success']) && !empty($fields['payment_methods']) && (int)$res['http_code'] > 0 && (int)$res['http_code'] !== 401) {
         unset($fields['payment_methods']);
         $res = hitpayHttpRequest('POST', '/payment-requests', $fields);
+    }
+
+    // Sandaran 2: jika medan pilihan (phone / aksara khas purpose / name) ditolak oleh pengesah HitPay (400/422), cuba muatan minimum bersih
+    if (empty($res['success']) && in_array((int)$res['http_code'], [400, 422], true)) {
+        $minimalFields = [
+            'amount'           => number_format($amount, 2, '.', ''),
+            'currency'         => 'MYR',
+            'reference_number' => $orderId,
+            'purpose'          => 'Pesanan ' . $orderId,
+        ];
+        if (!empty($fields['email'])) {
+            $minimalFields['email'] = $fields['email'];
+        }
+        if (!empty($fields['redirect_url'])) {
+            $minimalFields['redirect_url'] = $fields['redirect_url'];
+        }
+        if (!empty($fields['webhook'])) {
+            $minimalFields['webhook'] = $fields['webhook'];
+        }
+        $res = hitpayHttpRequest('POST', '/payment-requests', $minimalFields);
     }
 
     if (empty($res['success']) || empty($res['data']['url']) || empty($res['data']['id'])) {
