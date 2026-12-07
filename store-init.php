@@ -8,6 +8,22 @@ require_once __DIR__ . '/security.php';
 azzstoreEnableHtmlCsrfInjector();
 
 try {
+    $__schemaReadyFast = !empty($_SESSION['azzstore_schema_ready_v3']);
+    if (!$__schemaReadyFast) {
+        try {
+            $__chkReady = $pdo->query("SELECT setting_value FROM site_settings WHERE setting_key = 'azzstore_schema_ready_v3' LIMIT 1");
+            if ($__chkReady && $__chkReady->fetchColumn() === '1') {
+                $_SESSION['azzstore_schema_ready_v3'] = true;
+                $__schemaReadyFast = true;
+            }
+        } catch (Throwable $__e) {
+            $__schemaReadyFast = false;
+        }
+    }
+
+    if (!$__schemaReadyFast) {
+        @set_time_limit(180);
+
     // 0. Pastikan jadual had cubaan (`rate_limits`) sentiasa wujud untuk keselamatan log masuk & reset
     $pdo->exec("
         CREATE TABLE IF NOT EXISTS `rate_limits` (
@@ -822,8 +838,14 @@ try {
         }
         $pdo->exec("INSERT IGNORE INTO site_settings (setting_key, setting_value) VALUES ('legacy_order_id_migrated_v1', '1')");
     }
+
+        $pdo->exec("INSERT IGNORE INTO site_settings (setting_key, setting_value) VALUES ('azzstore_schema_ready_v3', '1')");
+        $_SESSION['azzstore_schema_ready_v3'] = true;
+    }
 } catch (PDOException $e) {
-    // Abaikan ralat inisialisasi supaya tidak mengganggu halaman
+    if (function_exists('azzstoreLogServerError')) {
+        azzstoreLogServerError('store_init', $e);
+    }
 }
 
 if (!function_exists('getSiteSettings')) {

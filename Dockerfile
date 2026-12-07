@@ -11,7 +11,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Pastikan Apache membaca peraturan keselamatan .htaccess dalam /var/www/html
-RUN sed -ri -e 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf
+RUN sed -ri -e 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf \
+    && printf "max_execution_time = 120\nmemory_limit = 256M\nupload_max_filesize = 8M\npost_max_size = 10M\n" > /usr/local/etc/php/conf.d/azzstore.ini
 
 WORKDIR /var/www/html
 COPY . /var/www/html/
